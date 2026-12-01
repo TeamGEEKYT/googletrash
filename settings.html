@@ -26,6 +26,18 @@
         <option data-frloc="Clair" data-theme="light" value="light" disabled>Light</option>
         <option data-frloc="Sombre" data-theme="dark" value="dark" disabled>Dark</option>
         <option data-frloc="Halloween 2026" data-theme="halloween2026" value="halloween2026" disabled>Halloween 2026</option>
+        <option data-frloc="Noël 2026" data-theme="christmas2026" value="christmas2026" disabled>Christmas 2026</option>
+    </select>
+    <br>
+
+    <h2 data-frloc="Historique">History</h2>
+    <p data-frloc="Stocker l'historique des traductions dans votre navigateur">
+        Store translations history in your browser
+    </p>
+    <select id="history">
+        <option data-frloc="Jamais" value="no">Never</option>
+        <option data-frloc="Uniquement quand je veux" value="button" selected>Only when I want to</option>
+        <option data-frloc='Toujours' value="enabled">Always</option>
     </select>
     
     <br>
@@ -33,5 +45,21 @@
     <script src="assets/localization.js"></script>
     <script src="assets/footer.js"></script>
     <script src="assets/scripts/style.js"></script>
+
+    <script>
+        (function() {
+
+        let userSettings = {
+            history: localStorage.getItem("teamgeek.googletrash.settings_history") || "button"
+        }
+
+        document.getElementById("history").value = userSettings.history
+
+        document.getElementById("history").addEventListener("change", function() {
+            localStorage.setItem("teamgeek.googletrash.settings_history", this.value)
+        })
+
+        })()
+    </script>
 </body>
 </html>

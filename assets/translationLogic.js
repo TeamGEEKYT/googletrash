@@ -1,6 +1,11 @@
 // I made spaghetti code code... Please don't mind it
 
 (function() {
+
+let userSettings = {
+    history: localStorage.getItem("teamgeek.googletrash.settings_history") || "button"
+}
+
 let online = true
 let multisessions = false
 let isTranslating = false
@@ -83,7 +88,7 @@ async function translateText(text, targetLang, forceTranslation=false) {
                 }
             }
 
-            if (translated.lenght>5000) {
+            if (translated.length>5000) {
                 translationsLeft += 1
                 return {
                     success: true,
@@ -121,6 +126,8 @@ let transSettings = {
 
     "nodangerouslanguages": false
 }
+
+let lastTrans = {}
 
 // Some mid-translation variables
 let translationsLeft = 0
@@ -240,12 +247,18 @@ const allValues = [
     "outputLanguage",
     "importoutputasinput",
     "copy",
-    "nodangerouslanguages"
+    "nodangerouslanguages",
+    "addinhistory"
 ]
 
 function disableValuesInput(enable) {
     let i = 0
     while (i<allValues.length) {
+        if (allValues[i]==="addinhistory"&&userSettings.history==="no") {
+            i+=1
+            continue
+        }
+        
         document.getElementById(allValues[i]).disabled = enable
         i+=1
     }
@@ -311,9 +324,33 @@ async function translationIteration() {
 
     if (translationsLeft == 0) {
         document.querySelector("progress").style.display = "none"
-        if (transSuccess) {statusUpdate("Success!", "Succès!")} else {statusUpdate("Error!", "Erreur!")}
+        if (transSuccess) {
+            statusUpdate("Success!", "Succès!")
+            if (findIndex(day => day === new Date().getDate())) {
+                let passeddays = []
+
+                if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
+                    try {
+                        passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))
+                    } catch {
+                        passeddays = []
+                    }
+                }
+                
+                passeddays.push(new Date().getDate())
+                localStorage.setItem("teamgeek.googletrash.christmasdays", JSON.stringify(passeddays))
+            }
+        } else {statusUpdate("Error!", "Erreur!")}
         document.getElementById("output").value = currentText
         disableValuesInput(false)
+
+        //if (userSettings.history==="accurate") {
+        //    console.log(currentText.length/transSettings.text.length)
+        //    if (currentText.length/transSettings.text.length<=.8)
+        //        addInHistory()}
+        if (userSettings.history==="enabled") {
+            addInHistory()
+        }
     }
 }
 
@@ -338,6 +375,9 @@ document.getElementById("googletrashit").addEventListener("click", function() {
     document.querySelector("progress").style.display = null;
 
     translationsLeft = Math.pow(transSettings.amount, 1)
+
+    lastTrans = JSON.parse(JSON.stringify(transSettings))
+
     statusUpdate("Google Trashing...", "En train de Google Trasher...")
     document.getElementById("output").value = returnLocalization("[GOOGLE TRASHING]", "[EN TRAIN DE GOOGLE TRASHER]")
     currentText = transSettings.text
@@ -361,6 +401,26 @@ document.getElementById("copy").addEventListener("click", function() {
     
     setTimeout(function() {document.getElementById("copy").innerText = afterCopyConfirm}, 5000)
 })
+
+function addInHistory() {
+    let currentHistory
+
+    try {
+        currentHistory = JSON.parse(localStorage.getItem("teamgeek.googletrash.history")) || []
+    } catch {
+        currentHistory = []
+    }
+
+    currentHistory.push({
+        "version": "26.11.16_BETA1",
+        "transSettings": lastTrans,
+        "result": currentText
+    })
+
+    localStorage.setItem("teamgeek.googletrash.history", JSON.stringify(currentHistory))
+}
+
+document.getElementById("addinhistory").addEventListener("click", addInHistory)
 
 let sentences___ = false
 
@@ -441,6 +501,7 @@ setupSetting("minaccuracy", 3)
 setupSetting("allowaccuracy", 3)
 setupSetting("outputLanguage", 3)
 setupSetting("iterations", 3)
+setupSetting("nodangerouslanguages", 3)
 
 loop_input()
 setInterval(loop_input, 3000)
@@ -463,5 +524,51 @@ let mscheck____ = setInterval(function() {
         clearInterval(mscheck____)
     }
 }, 50)
+
+// CHRISTMAS THING
+document.getElementById("christmas_calendar.btn").addEventListener("click", function() {
+    let passeddays = []
+
+    if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
+        try {
+            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))
+        } catch {
+            passeddays = []
+        }
+    }
+
+    let everything = true
+    
+    for (let i=1;i<26;i++) {
+        let TEMP_calendar = document.createElement("p")
+        TEMP_calendar.innerHTML = `<strong>December, ${i}</strong>: `
+
+        if (i<4) {
+            TEMP_calendar.innerHTML+="Spare Day"
+            TEMP_calendar.style.color = "#888"
+        } else if (new Date().getDate()<i) {
+            TEMP_calendar.innerHTML+="Not There Yet"
+            TEMP_calendar.style.color = "#888"
+            everything = false
+        } else if (passeddays.findIndex(day => day === i)===-1) {
+            TEMP_calendar.innerHTML+="Not Done"
+            TEMP_calendar.style.color = "#f00"
+            everything = false
+        } else {
+            TEMP_calendar.innerHTML+="Done"
+            TEMP_calendar.style.color = "#0f0"
+        }
+
+        document.getElementById("christmas_calendar.days").appendChild(TEMP_calendar)
+    }
+
+    if (everything)
+        localStorage.setItem("TEMP_teamgeek.googletrash.receivechristmas", 2)
+
+    let TEMP_br = document.createElement("br")
+    document.getElementById("christmas_calendar.days").appendChild(TEMP_br)
+    document.getElementById("christmas_calendar.days").style.display = null
+    this.remove()
+})
 
 })()

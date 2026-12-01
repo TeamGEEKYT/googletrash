@@ -35,6 +35,14 @@
         return true
     }
 
+    setInterval(function() {
+        if (localStorage.getItem("TEMP_teamgeek.googletrash.receivechristmas")==="2") {
+            localStorage.removeItem("TEMP_teamgeek.googletrash.receivechristmas")
+            if (!unlockStyle("christmas2026")) {return}
+            alert("You received the 2026 Christmas Theme for completing all required translations!")
+        }
+    },500)
+
     function changeStyle(style) {
         if (!isStyleObtained(style)) {
             returndocument.getElementById("stylesheet").href = "assets/styles/default.css";
@@ -45,17 +53,6 @@
 
         currentStyle = style
         saveStyles()
-    }
-
-    if (new Date().getMonth()==9) {
-        if (unlockStyle("halloween2026")) {
-            alert(
-                returnLocalization(
-                    "For Halloween, you unlocked a free Halloween 2026 Style for Google Trash! The theme can now be set through settings.\nThanks for using Google Trash!",
-                    "Pour Halloween, vous avez débloqué un style Halloween 2026 gratuit pour Google Trash! Le thème est applicable depuis les paramètres.\nMerci pour avoir utilisé Google Trash!"
-                )
-            )
-        }
     }
 
     if (window.location.href.includes("googletrash/settings.html")) {
