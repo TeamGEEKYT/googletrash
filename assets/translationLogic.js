@@ -331,7 +331,7 @@ async function translationIteration() {
 
                 if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
                     try {
-                        passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))
+                        passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))||[]
                     } catch {
                         passeddays = []
                     }
@@ -531,7 +531,7 @@ document.getElementById("christmas_calendar.btn").addEventListener("click", func
 
     if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
         try {
-            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))
+            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays")||[])
         } catch {
             passeddays = []
         }
