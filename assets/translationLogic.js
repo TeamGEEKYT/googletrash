@@ -210,7 +210,7 @@ function updateSettings() {
         document.getElementById("minaccuracy").style.display = null
 
         transSettings.minaccuracy = document.getElementById("minaccuracy").value
-        document.getElementById("minaccuracy_TXT").innerHTML = returnLocalization("Min. Accuracy ("+transSettings.minaccuracy+"%)", "Précision Min. ("+transSettings.minaccuracy+"%)")+" <a href='doc.html#minaccuracy'>?</a>"
+        document.getElementById("minaccuracy_TXT").innerHTML = returnLocalization("Min. Accuracy ("+transSettings.minaccuracy+"%)", "Précision Min. ("+transSettings.minaccuracy+"%)")+" <a href='https://github.com/TeamGEEKYT/googletrash/wiki/INPUTS#allow-accuracy'>?</a>"
     } else {
         document.getElementById("minaccuracy_TXT").style.display = "none"
         document.getElementById("minaccuracy").style.display = "none"
@@ -325,18 +325,16 @@ async function translationIteration() {
     if (translationsLeft == 0) {
         document.querySelector("progress").style.display = "none"
         if (transSuccess) {
-            statusUpdate("Success!", "Succès!")
-            if (findIndex(day => day === new Date().getDate())) {
-                let passeddays = []
-
-                if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
-                    try {
-                        passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays"))||[]
-                    } catch {
-                        passeddays = []
-                    }
+            let passeddays = []
+            if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
+                try {
+                    passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays") || "[]")
+                } catch {
+                    passeddays = []
                 }
-                
+            }
+            statusUpdate("Success!", "Succès!")
+            if (passeddays.findIndex(day => day === new Date().getDate())) {
                 passeddays.push(new Date().getDate())
                 localStorage.setItem("teamgeek.googletrash.christmasdays", JSON.stringify(passeddays))
             }
@@ -531,7 +529,7 @@ document.getElementById("christmas_calendar.btn").addEventListener("click", func
 
     if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
         try {
-            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays")||[])
+            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays") || "[]")
         } catch {
             passeddays = []
         }
