@@ -369,10 +369,10 @@ document.getElementById("googletrashit").addEventListener("click", function() {
     }
 
     document.querySelector("progress").value = 0
-    document.querySelector("progress").max = transSettings.amount
+    document.querySelector("progress").max = Math.floor(transSettings.amount)
     document.querySelector("progress").style.display = null;
 
-    translationsLeft = Math.pow(transSettings.amount, 1)
+    translationsLeft = Math.floor(Math.pow(transSettings.amount, 1))
 
     lastTrans = JSON.parse(JSON.stringify(transSettings))
 
