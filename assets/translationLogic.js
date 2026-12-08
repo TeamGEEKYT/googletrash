@@ -199,7 +199,7 @@ function updateSettings() {
         document.getElementById("inputbar_counter").innerHTML = "<span style='color: #f80'>" + document.getElementById("inputbar_counter").innerHTML + "</span><br>"+returnLocalization("Long texts may result in an HTTP Error 400 from Google Servers", "Des textes longs pourraient donner une erreur HTTP 400 des serveurs de Google")
     }
 
-    transSettings.amount = document.getElementById("iterations").value
+    transSettings.amount = Math.floor(document.getElementById("iterations").value)
     transSettings.finalLang = document.getElementById("outputLanguage").value
 
     transSettings.allowaccuracy = document.getElementById("allowaccuracy").checked
