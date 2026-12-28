@@ -325,19 +325,7 @@ async function translationIteration() {
     if (translationsLeft == 0) {
         document.querySelector("progress").style.display = "none"
         if (transSuccess) {
-            let passeddays = []
-            if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
-                try {
-                    passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays") || "[]")
-                } catch {
-                    passeddays = []
-                }
-            }
             statusUpdate("Success!", "Succès!")
-            if (passeddays.findIndex(day => day === new Date().getDate())) {
-                passeddays.push(new Date().getDate())
-                localStorage.setItem("teamgeek.googletrash.christmasdays", JSON.stringify(passeddays))
-            }
         } else {statusUpdate("Error!", "Erreur!")}
         document.getElementById("output").value = currentText
         disableValuesInput(false)
@@ -522,51 +510,5 @@ let mscheck____ = setInterval(function() {
         clearInterval(mscheck____)
     }
 }, 50)
-
-// CHRISTMAS THING
-document.getElementById("christmas_calendar.btn").addEventListener("click", function() {
-    let passeddays = []
-
-    if (localStorage.getItem("teamgeek.googletrash.christmasdays")) {
-        try {
-            passeddays = JSON.parse(localStorage.getItem("teamgeek.googletrash.christmasdays") || "[]")
-        } catch {
-            passeddays = []
-        }
-    }
-
-    let everything = true
-    
-    for (let i=1;i<26;i++) {
-        let TEMP_calendar = document.createElement("p")
-        TEMP_calendar.innerHTML = `<strong>December, ${i}</strong>: `
-
-        if (i<4) {
-            TEMP_calendar.innerHTML+="Spare Day"
-            TEMP_calendar.style.color = "#888"
-        } else if (new Date().getDate()<i) {
-            TEMP_calendar.innerHTML+="Not There Yet"
-            TEMP_calendar.style.color = "#888"
-            everything = false
-        } else if (passeddays.findIndex(day => day === i)===-1) {
-            TEMP_calendar.innerHTML+="Not Done"
-            TEMP_calendar.style.color = "#f00"
-            everything = false
-        } else {
-            TEMP_calendar.innerHTML+="Done"
-            TEMP_calendar.style.color = "#0f0"
-        }
-
-        document.getElementById("christmas_calendar.days").appendChild(TEMP_calendar)
-    }
-
-    if (everything)
-        localStorage.setItem("TEMP_teamgeek.googletrash.receivechristmas", 2)
-
-    let TEMP_br = document.createElement("br")
-    document.getElementById("christmas_calendar.days").appendChild(TEMP_br)
-    document.getElementById("christmas_calendar.days").style.display = null
-    this.remove()
-})
 
 })()
